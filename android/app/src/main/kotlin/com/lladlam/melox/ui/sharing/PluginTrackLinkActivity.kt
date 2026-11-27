@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.core.plugin.PluginTrackLink
 import com.lladlam.melox.core.music.model.MusicTrack
 import com.lladlam.melox.core.music.model.MusicArtistRef
@@ -31,7 +32,7 @@ class PluginTrackLinkActivity : ComponentActivity() {
         enableEdgeToEdge(); prepareMeloXPageWindow()
         val registry = MeloXMusicProviders.create(applicationContext)
         setContent { MeloXPageHost { MeloXTheme {
-            val generation by registry.changes.collectAsState()
+            val generation by registry.changes.collectAsStateWithLifecycle()
             val provider = remember(generation) { registry[track.id.sourceId] }
             var message by remember { mutableStateOf<String?>(null) }
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(20.dp)) {

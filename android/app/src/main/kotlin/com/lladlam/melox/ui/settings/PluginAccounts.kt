@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.core.plugin.PluginAccountVault
 import com.lladlam.melox.core.plugin.PluginErrors
 import com.lladlam.melox.core.plugin.PluginHttpBroker
@@ -57,8 +58,8 @@ private fun PluginAccountContent(manifest: PluginManifest, manager: PluginManage
     val vault = remember(manifest.sourceId) { PluginAccountVault(context, manifest.sourceId) }
     val scope = rememberCoroutineScope()
     val registry = remember(context) { com.lladlam.melox.core.music.provider.MeloXMusicProviders.create(context) }
-    val generation by registry.changes.collectAsState()
-    val oauthStatus by PluginOAuth.status.collectAsState()
+    val generation by registry.changes.collectAsStateWithLifecycle()
+    val oauthStatus by PluginOAuth.status.collectAsStateWithLifecycle()
     var accounts by remember { mutableStateOf(emptyList<PluginAccountVault.Account>()) }
     var selected by remember { mutableStateOf<String?>(null) }
     var label by remember { mutableStateOf("") }

@@ -1,6 +1,7 @@
 package com.lladlam.melox.ui.library
 
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.ui.state.rememberRetainedPageState
 
 import androidx.compose.material3.TextButton
@@ -495,7 +496,7 @@ fun LibraryScreen(
         loading = false
     }
 
-    val youtubeSessionRevision by YouTubeSessionStore.revision.collectAsState()
+    val youtubeSessionRevision by YouTubeSessionStore.revision.collectAsStateWithLifecycle()
     var loadedYoutubeRevision by rememberRetainedPageState(source) { mutableStateOf<Long?>(null) }
     LaunchedEffect(source, session.cookie, session.profile?.userId, youtubeSessionRevision.takeIf { source == MusicSource.YouTubeMusic }) {
         if (source == MusicSource.Netease) {

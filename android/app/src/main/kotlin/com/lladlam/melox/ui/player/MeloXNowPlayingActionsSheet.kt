@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.core.model.SearchSong
 import com.lladlam.melox.core.music.model.MusicSource
 import com.lladlam.melox.core.network.MeloXSearchKind
@@ -57,7 +58,7 @@ fun MeloXNowPlayingActionsSheet(
     LaunchedEffect(neteaseId) {
         if (neteaseId != null) MeloXListenTogetherCoordinator.ensureStarted(context)
     }
-    val togetherState by MeloXListenTogetherCoordinator.state(context).collectAsState()
+    val togetherState by MeloXListenTogetherCoordinator.state(context).collectAsStateWithLifecycle()
     var openedFromTogetherBadge by remember { mutableStateOf(false) }
     val effectiveVisible = visible || (neteaseId != null && openedFromTogetherBadge)
     // 可见性变化上报宿主（背板捕获门控用）。LaunchedEffect 而非组合期回调：

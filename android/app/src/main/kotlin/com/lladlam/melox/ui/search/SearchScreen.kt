@@ -1,5 +1,6 @@
 package com.lladlam.melox.ui.search
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.ui.state.rememberRetainedPageState
 
 import com.lladlam.melox.ui.layout.LocalMeloXListDetail
@@ -318,7 +319,7 @@ fun SearchScreen(
 
     var query by rememberSaveable(source.name) { mutableStateOf("") }
     var selectedPlugin by rememberSaveable(source.name, pluginSourceId) { mutableStateOf(pluginSourceId) }
-    val pluginGeneration by providerRegistry.changes.collectAsState()
+    val pluginGeneration by providerRegistry.changes.collectAsStateWithLifecycle()
     // Capture the generation-dependent list outside LazyRow's skippable content lambda.
     // Otherwise a cold-start restore can leave its source chips at the initial empty list.
     val enabledPluginProviders = remember(providerRegistry, pluginGeneration) {

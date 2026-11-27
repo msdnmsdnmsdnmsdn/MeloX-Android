@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.R
 import com.lladlam.melox.core.account.NeteaseSessionStore
 import com.lladlam.melox.core.music.model.MusicSource
@@ -92,7 +93,7 @@ fun ProviderServicesScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val sourceRevision by MusicProviderSelectionStore.changes.collectAsState()
+    val sourceRevision by MusicProviderSelectionStore.changes.collectAsStateWithLifecycle()
     val selectedId = remember(sourceRevision) { MusicProviderSelectionStore.selectedSourceId(context) }
     val accountManager = remember(neteaseSession) {
         ProviderAccountManager(context, neteaseSessionStore = neteaseSession)

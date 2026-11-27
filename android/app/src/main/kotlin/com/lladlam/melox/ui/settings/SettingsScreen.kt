@@ -83,6 +83,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.ui.animation.MeloXPageSpec
 import com.lladlam.melox.ui.MeloXInterruptiblePage
 import com.lladlam.melox.ui.meloXPageRecede
@@ -2922,7 +2923,7 @@ private fun ContentSettings(context: android.content.Context) {
 @Composable
 private fun ListenTogetherSettings(context: android.content.Context) {
     val app = context.applicationContext
-    val state by MeloXListenTogetherCoordinator.state(app).collectAsState()
+    val state by MeloXListenTogetherCoordinator.state(app).collectAsStateWithLifecycle()
     val room = state.room
     val scope = rememberCoroutineScope()
     val ops = remember(app) {
@@ -3385,7 +3386,7 @@ private fun GeneralSettings(context: android.content.Context) {
     var miSansDownloading by remember { mutableStateOf(false) }
     var miSansError by remember { mutableStateOf<String?>(null) }
     val miSansProgress = remember { MutableStateFlow(0L) }
-    val miSansProgressBytes by miSansProgress.collectAsState()
+    val miSansProgressBytes by miSansProgress.collectAsStateWithLifecycle()
     val settingsScope = rememberCoroutineScope()
 
     fun startMiSansDownload() {
@@ -3785,7 +3786,7 @@ fun MeloXRecognitionPanel(context: android.content.Context) {
 @Composable
 private fun RemoteConfigSettings() {
     val context = LocalContext.current.applicationContext
-    val status by MeloXRemoteConfigRuntime.status.collectAsState()
+    val status by MeloXRemoteConfigRuntime.status.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val githubRouting = remember { MeloXGitHubRouting(context) }
     val consentEnabled = MeloXRemoteConfigConsent.enabled(context)
@@ -3856,10 +3857,10 @@ private fun RemoteConfigSettings() {
  */
 @Composable
 private fun hotUpdateSummary(): String {
-    val text by com.lladlam.melox.core.remoteconfig.MeloXHotStrings.overrides.collectAsState()
-    val colors by com.lladlam.melox.core.remoteconfig.MeloXHotStyles.colors.collectAsState()
-    val scripts by com.lladlam.melox.core.remoteconfig.MeloXHotScripts.scripts.collectAsState()
-    val rules by com.lladlam.melox.core.remoteconfig.MeloXHotRules.rules.collectAsState()
+    val text by com.lladlam.melox.core.remoteconfig.MeloXHotStrings.overrides.collectAsStateWithLifecycle()
+    val colors by com.lladlam.melox.core.remoteconfig.MeloXHotStyles.colors.collectAsStateWithLifecycle()
+    val scripts by com.lladlam.melox.core.remoteconfig.MeloXHotScripts.scripts.collectAsStateWithLifecycle()
+    val rules by com.lladlam.melox.core.remoteconfig.MeloXHotRules.rules.collectAsStateWithLifecycle()
     val neteaseStrategy = com.lladlam.melox.core.remoteconfig.MeloXHotStrategies.value("netease_playback")
     return buildString {
         append("文案 ").append(text.values.sumOf { it.size })
@@ -3894,7 +3895,7 @@ private fun formatRemoteConfigTime(value: Long): String = if (value <= 0L) {
 private fun AboutSettings(context: android.content.Context) {
     val githubRouting = remember { MeloXGitHubRouting(context) }
     val updateClient = remember { MeloXUpdateClient(context, routing = githubRouting) }
-    val remoteConfigStatus by MeloXRemoteConfigRuntime.status.collectAsState()
+    val remoteConfigStatus by MeloXRemoteConfigRuntime.status.collectAsStateWithLifecycle()
     val forceSecurityUpdates = remoteConfigStatus.source == MeloXRemoteConfigSource.VerifiedRemote &&
         MeloXRemoteConfigConsent.enabled(context) &&
         remoteConfigStatus.config.securityUpdate.enabled

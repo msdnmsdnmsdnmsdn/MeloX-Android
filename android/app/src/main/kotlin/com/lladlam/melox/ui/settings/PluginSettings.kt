@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.core.music.model.SourceId
 import com.lladlam.melox.core.music.provider.MusicProviderSelectionStore
 import com.lladlam.melox.core.plugin.MeloXPlugins
@@ -52,10 +53,10 @@ import kotlinx.coroutines.withContext
 internal fun PluginSettings() {
     val context = LocalContext.current
     val manager = remember(context) { MeloXPlugins.get(context) }
-    val plugins by manager.plugins.collectAsState()
-    val damaged by manager.damagedPackages.collectAsState()
-    val recoveryError by manager.recoveryError.collectAsState()
-    val selectionRevision by MusicProviderSelectionStore.changes.collectAsState()
+    val plugins by manager.plugins.collectAsStateWithLifecycle()
+    val damaged by manager.damagedPackages.collectAsStateWithLifecycle()
+    val recoveryError by manager.recoveryError.collectAsStateWithLifecycle()
+    val selectionRevision by MusicProviderSelectionStore.changes.collectAsStateWithLifecycle()
     val selectedSource = remember(selectionRevision) { MusicProviderSelectionStore.selectedSourceId(context) }
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }

@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.core.plugin.*
 import com.lladlam.melox.core.music.provider.MusicProviderSelectionStore
 import com.lladlam.melox.ui.glass.MeloXIosGroupedList
@@ -19,8 +20,8 @@ import com.lladlam.melox.ui.settings.SettingsRoute
 internal fun PluginServiceSection() {
     val context = LocalContext.current
     val manager = remember(context) { MeloXPlugins.get(context) }
-    val plugins by manager.plugins.collectAsState()
-    val revision by MusicProviderSelectionStore.changes.collectAsState()
+    val plugins by manager.plugins.collectAsStateWithLifecycle()
+    val revision by MusicProviderSelectionStore.changes.collectAsStateWithLifecycle()
     val selected = remember(revision) { MusicProviderSelectionStore.selectedSourceId(context) }
     var expanded by remember { mutableStateOf<String?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

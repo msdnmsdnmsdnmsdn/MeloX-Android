@@ -54,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.lladlam.melox.R
 import com.lladlam.melox.core.account.NeteaseSessionStore
@@ -117,7 +118,7 @@ internal fun MeloXProviderSongActionsOverlay(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val registry = remember(context) { MeloXMusicProviders.create(context) }
-    val generation by registry.changes.collectAsState()
+    val generation by registry.changes.collectAsStateWithLifecycle()
     val provider = remember(identity.sourceId, generation) { registry[identity.sourceId] }
     val favoriteCapability = (provider as? FavoriteCapability)?.takeIf {
         identity.sourceId.builtIn != null || provider.supports(com.lladlam.melox.core.music.provider.MusicCapability.Favorites)

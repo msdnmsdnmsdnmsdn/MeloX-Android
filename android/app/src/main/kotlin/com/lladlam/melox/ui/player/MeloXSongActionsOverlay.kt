@@ -1,6 +1,7 @@
 package com.lladlam.melox.ui.player
 
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.ui.state.rememberRetainedPageState
 
 import android.content.Context
@@ -171,7 +172,7 @@ fun MeloXSongActionsOverlay(
     var playRecordPeriod by rememberSaveable(song.id, visible) { mutableStateOf(MeloXUserPlayRecordPeriod.Week) }
     var playRecords by rememberRetainedPageState(song.id, visible) { mutableStateOf<List<MeloXUserPlayRecord>>(emptyList()) }
     var wiki by rememberRetainedPageState(song.id, visible) { mutableStateOf<List<MeloXWikiSection>>(emptyList()) }
-    val togetherState by MeloXListenTogetherCoordinator.state(app).collectAsState()
+    val togetherState by MeloXListenTogetherCoordinator.state(app).collectAsStateWithLifecycle()
     val listenRoom = togetherState.room
     var invitationText by remember(visible) { mutableStateOf("") }
 

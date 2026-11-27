@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lladlam.melox.R
 import com.lladlam.melox.core.provider.youtubemusic.YouTubeSessionStore
 import com.lladlam.melox.ui.glass.*
@@ -23,8 +24,8 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun YouTubeAccountControls(onRelogin: () -> Unit) {
     val context = LocalContext.current
-    val revision by YouTubeSessionStore.revision.collectAsState()
-    val expired by YouTubeSessionStore.expired.collectAsState()
+    val revision by YouTubeSessionStore.revision.collectAsStateWithLifecycle()
+    val expired by YouTubeSessionStore.expired.collectAsStateWithLifecycle()
     val session = remember(revision) { YouTubeSessionStore.read(context) }
     val scope = rememberCoroutineScope()
     var showChannels by remember { mutableStateOf(false) }
